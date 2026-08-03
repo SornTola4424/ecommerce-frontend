@@ -1,36 +1,73 @@
-﻿import { Link } from 'react-router-dom'
-import { products, categories } from '../api/mockData'
+﻿// src/pages/Home.jsx
+import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { products, categories } from '../api/mockData';
+import { FaArrowRight, FaStar, FaTruck, FaShieldAlt, FaHeadset, FaEye, FaShoppingCart, FaHeart, FaRegHeart } from 'react-icons/fa';
+import { addToCart } from '../store/cartSlice';
+import { toggleWishlist } from '../store/wishlistSlice';
+import '../style/home.css';
 
 const Home = () => {
-  const featuredProducts = products.slice(0, 4)
+  const dispatch = useDispatch();
+  const featuredProducts = products.slice(0, 4);
+  const wishlistItems = useSelector((state) => state.wishlist.items);
+
+  const handleAddToCart = (product, e) => {
+    e.preventDefault();
+    dispatch(addToCart(product));
+  };
+
+  const handleToggleWishlist = (product, e) => {
+    e.preventDefault();
+    dispatch(toggleWishlist(product));
+  };
+
+  const isWishlisted = (productId) => {
+    return wishlistItems.some((item) => item.id === productId);
+  };
 
   return (
     <>
-      <section className="hero-banner p-5 p-lg-6 mb-5 shadow-soft">
-        <div className="container py-5">
-          <div className="row align-items-center">
+      {/* Hero Section */}
+      <section className="hero-section">
+        <div className="container">
+          <div className="row align-items-center min-vh-75">
             <div className="col-lg-7">
-              <p className="text-uppercase text-white fw-semibold mb-3">Elevate your shopping experience</p>
-              <h1 className="display-5 fw-bold mb-4">
-                Modern ecommerce for ambitious brands and fast-growing stores.
+              <span className="hero-badge">
+                 Elevate Your Shopping Experience
+              </span>
+              <h1 className="hero-title">
+                Modern ecommerce for <br />
+                <span className="text-cyan">ambitious brands</span> and
+                fast-growing stores.
               </h1>
-              <p className="lead text-white-75 mb-4">
-                Discover curated collections, advanced product discovery, and checkout flows tailored for high-conversion marketplaces.
+              <p className="hero-description">
+                Discover curated collections, advanced product discovery, and 
+                checkout flows tailored for high-conversion marketplaces.
               </p>
-              <Link to="/products" className="btn btn-light btn-lg me-3">
-                Browse Catalog
-              </Link>
-              <Link to="/wishlist" className="btn btn-outline-light btn-lg">
-                View Wishlist
-              </Link>
+              <div className="hero-buttons">
+                <Link to="/products" className="btn btn-cyan btn-hero">
+                  Browse Catalog
+                  <FaArrowRight className="ms-2" />
+                </Link>
+                <Link to="/wishlist" className="btn btn-outline-cyan btn-hero">
+                  <FaHeart className="me-2" />
+                  View Wishlist
+                </Link>
+              </div>
             </div>
-            <div className="col-lg-5 mt-4 mt-lg-0">
-              <div className="bg-white bg-opacity-80 rounded-4 p-4 shadow-sm">
-                <h5 className="mb-3">Top categories</h5>
+            <div className="col-lg-5 mt-5 mt-lg-0">
+              <div className="categories-card">
+                <h5 className="categories-title">
+                  <span className="text-cyan">✦</span> Top Categories
+                </h5>
                 <div className="row g-3">
                   {categories.slice(1, 5).map((category) => (
                     <div key={category} className="col-6">
-                      <Link to={`/products?category=${encodeURIComponent(category)}`} className="d-block p-3 rounded-4 bg-light text-decoration-none text-dark h-100">
+                      <Link
+                        to={`/products?category=${encodeURIComponent(category)}`}
+                        className="category-item"
+                      >
                         {category}
                       </Link>
                     </div>
@@ -40,68 +77,157 @@ const Home = () => {
             </div>
           </div>
         </div>
+        <div className="hero-blob"></div>
       </section>
 
-      <section className="container mb-5">
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
-          <div>
-            <p className="text-primary text-uppercase fw-semibold mb-2">Featured collections</p>
-            <h2 className="fw-bold">Shop what customers love</h2>
+      {/* Featured Collections */}
+      <section className="featured-section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <span className="section-badge">Featured Collections</span>
+              <h2 className="section-title">
+                Shop What <span className="text-cyan">Customers Love</span>
+              </h2>
+            </div>
+            <Link to="/products" className="view-all-link">
+              See All Products
+              <FaArrowRight className="ms-2" />
+            </Link>
           </div>
-          <Link to="/products" className="text-primary text-decoration-none">
-            See all products
-          </Link>
-        </div>
 
-        <div className="row g-4">
-          {featuredProducts.map((product) => (
-            <div key={product.id} className="col-12 col-md-6 col-xl-3">
-              <div className="card product-card h-100 shadow-sm">
-                <img src={product.image} className="product-image" alt={product.name} />
-                <div className="card-body">
-                  <span className="badge badge-soft mb-2">{product.category}</span>
-                  <h5>{product.name}</h5>
-                  <p className="text-muted-custom">{product.description}</p>
-                  <div className="d-flex justify-content-between align-items-center mt-3">
-                    <span className="h5 mb-0">${product.price.toFixed(2)}</span>
-                    <Link to={`/products/${product.id}`} className="btn btn-sm btn-primary">
-                      Buy now
+          <div className="row g-4">
+            {featuredProducts.map((product) => (
+              <div key={product.id} className="col-12 col-md-6 col-xl-3">
+                <div className="product-card-modern">
+                  <div className="product-image-wrapper">
+                    <img
+                      src={product.image}
+                      className="product-image"
+                      alt={product.name}
+                    />
+                      
+                    
+                    {/* Wishlist Button on Image */}
+                    <button
+                      className="wishlist-btn-image"
+                      onClick={(e) => handleToggleWishlist(product, e)}
+                      aria-label={isWishlisted(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
+                    >
+                      {isWishlisted(product.id) ? (
+                        <FaHeart className="wishlist-active" />
+                      ) : (
+                        <FaRegHeart />
+                      )}
+                    </button>
+                    
+                    {/* Quick Action Buttons on Hover */}
+                    <div className="product-quick-actions">
+                      <Link 
+                        to={`/products/${product.id}`} 
+                        className="quick-action-btn"
+                        aria-label="View details"
+                      >
+                        <FaEye />
+                      </Link>
+                      <button 
+                        className="quick-action-btn"
+                        onClick={(e) => handleAddToCart(product, e)}
+                        aria-label="Add to cart"
+                      >
+                        <FaShoppingCart />
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <div className="product-body">
+                    <span className="product-category">{product.category}</span>
+                    <Link to={`/products/${product.id}`} className="product-name-link">
+                      <h5 className="product-name">{product.name}</h5>
                     </Link>
+                    <p className="product-description">{product.description}</p>
+                    
+                    <div className="product-rating">
+                      <FaStar className="star" />
+                      <FaStar className="star" />
+                      <FaStar className="star" />
+                      <FaStar className="star" />
+                      <FaStar className="star" />
+                      <span className="rating-count">(128)</span>
+                    </div>
+                    
+                    <div className="product-footer">
+                      <span className="product-price">${product.price.toFixed(2)}</span>
+                      <div className="product-action-buttons">
+                        <Link
+                          to={`/products/${product.id}`}
+                          className="btn btn-outline-cyan btn-sm btn-details-custom"
+                        >
+                          <FaEye className="me-1" />
+                          Details
+                        </Link>
+                        <button
+                          className="btn btn-cyan btn-sm btn-add-cart"
+                          onClick={(e) => handleAddToCart(product, e)}
+                        >
+                          <FaShoppingCart className="me-1" />
+                          Add to Cart
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="container mb-5">
-        <div className="row g-4">
-          <div className="col-lg-4">
-            <div className="card rounded-card shadow-soft p-4 h-100">
-              <div className="mb-3 display-6 text-primary">1.2K+</div>
-              <h5>Trusted customers</h5>
-              <p className="text-muted-custom">We support modern stores with fast discovery, helpful product details, and an easy buy flow.</p>
+      {/* Features Section */}
+      <section className="features-section">
+        <div className="container">
+          <div className="row g-4">
+            <div className="col-lg-4">
+              <div className="feature-card">
+                <div className="feature-icon">
+                  <FaTruck />
+                </div>
+                <h5 className="feature-title">1.2K+ Trusted Customers</h5>
+                <p className="feature-description">
+                  We support modern stores with fast discovery, helpful product 
+                  details, and an easy buy flow.
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="col-lg-4">
-            <div className="card rounded-card shadow-soft p-4 h-100">
-              <div className="mb-3 display-6 text-primary">4.9/5</div>
-              <h5>Top product experience</h5>
-              <p className="text-muted-custom">Crisp product pages, fast filters, and robust checkout make shopping faster for buyers.</p>
+            <div className="col-lg-4">
+              <div className="feature-card">
+                <div className="feature-icon">
+                  <FaShieldAlt />
+                </div>
+                <h5 className="feature-title">4.9/5 Top Product Experience</h5>
+                <p className="feature-description">
+                  Crisp product pages, fast filters, and robust checkout make 
+                  shopping faster for buyers.
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="col-lg-4">
-            <div className="card rounded-card shadow-soft p-4 h-100">
-              <div className="mb-3 display-6 text-primary">24/7</div>
-              <h5>Support-ready operations</h5>
-              <p className="text-muted-custom">Use the store backend or local demo flow to manage orders, wishlist, and customer accounts.</p>
+            <div className="col-lg-4">
+              <div className="feature-card">
+                <div className="feature-icon">
+                  <FaHeadset />
+                </div>
+                <h5 className="feature-title">24/7 Support-Ready Operations</h5>
+                <p className="feature-description">
+                  Use the store backend or local demo flow to manage orders, 
+                  wishlist, and customer accounts.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

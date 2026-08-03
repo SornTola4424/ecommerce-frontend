@@ -1,0 +1,291 @@
+/* src/style/navbar.css */
+
+.custom-navbar {
+  background: #111827;
+  padding: 14px 0;
+  transition: 0.4s;
+  border-bottom: 2px solid #67E6FF;
+}
+
+.navbar-scroll {
+  background: #0b1120;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.logo-icon {
+  font-size: 30px;
+  margin-right: 8px;
+}
+
+.logo-text {
+  color: #67E6FF;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.nav-link {
+  color: #67E6FF !important;
+  margin: 0 10px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #67E6FF !important;
+  opacity: 0.8;
+}
+
+.rotate {
+  transform: rotate(180deg);
+  transition: 0.3s;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  background: #1f2937;
+  border: 1px solid rgba(103, 230, 255, 0.2);
+}
+
+.dropdown-item {
+  color: white;
+  transition: 0.3s;
+}
+
+.dropdown-item:hover {
+  background: #67E6FF;
+  color: #111827;
+}
+
+/* Search */
+.search-form {
+  margin-right: 25px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  width: 300px;
+  background: #1f2937;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 10px 50px 10px 20px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #67E6FF;
+  box-shadow: 0 0 10px rgba(103, 230, 255, 0.3);
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.search-box button {
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #67E6FF;
+  color: #111827;
+  transition: 0.3s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-box button:hover {
+  background: #4a8f9e;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Right Icons */
+.navbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  background: #1f2937;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  position: relative;
+  transition: 0.3s;
+  border: 1px solid transparent;
+}
+
+.icon-btn:hover {
+  background: #67E6FF;
+  color: #111827;
+  transform: translateY(-3px);
+  border-color: #67E6FF;
+  box-shadow: 0 4px 15px rgba(103, 230, 255, 0.3);
+}
+
+.icon-btn .badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 0.65rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Custom Button Colors */
+.btn-cyan {
+  background: #67E6FF;
+  color: #111827;
+  border: 2px solid #67E6FF;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-cyan:hover {
+  background: transparent;
+  color: #67E6FF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(103, 230, 255, 0.3);
+}
+
+.btn-outline-cyan {
+  background: transparent;
+  color: #67E6FF;
+  border: 2px solid #67E6FF;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-outline-cyan:hover {
+  background: #67E6FF;
+  color: #111827;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(103, 230, 255, 0.3);
+}
+
+/* Badge Cyan */
+.bg-cyan {
+  background-color: #67E6FF !important;
+  color: #111827 !important;
+}
+
+/* Danger Button */
+.btn-danger {
+  background: #dc2626;
+  border: 2px solid #dc2626;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-danger:hover {
+  background: transparent;
+  color: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 992px) {
+  .navbar-collapse {
+    background: #111827;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(103, 230, 255, 0.1);
+  }
+
+  .search-form {
+    margin: 20px 0;
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .navbar-icons {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navbar-icons .btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .nav-link {
+    margin: 5px 0;
+    padding: 8px 12px !important;
+  }
+
+  .dropdown-menu {
+    background: transparent !important;
+    border: none !important;
+    padding-left: 20px;
+  }
+
+  .dropdown-item {
+    color: #67E6FF !important;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(103, 230, 255, 0.1) !important;
+    color: #67E6FF !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-text {
+    font-size: 22px;
+  }
+
+  .logo-icon {
+    font-size: 24px;
+  }
+
+  .navbar-icons {
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .navbar-icons .btn {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .search-box input {
+    padding: 8px 40px 8px 15px;
+    font-size: 0.9rem;
+  }
+
+  .search-box button {
+    width: 32px;
+    height: 32px;
+    top: 4px;
+    right: 4px;
+    font-size: 0.8rem;
+  }
+}

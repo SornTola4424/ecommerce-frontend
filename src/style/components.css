@@ -1,0 +1,533 @@
+/* src/components/style/components.css */
+
+/* ============================================
+   BOOTSTRAP DARK THEME OVERRIDES
+   ============================================ */
+
+/* Navbar */
+.navbar {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.navbar.shadow-lg {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Brand Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Nav Links Dark */
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #ffc107 !important;
+  background: rgba(255, 193, 7, 0.1);
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+  color: #ffc107 !important;
+  background: rgba(255, 193, 7, 0.15);
+}
+
+/* Dropdown Dark */
+.dropdown-toggle {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.3rem !important;
+  cursor: pointer;
+}
+
+.dropdown-toggle::after {
+  display: none !important;
+}
+
+.dropdown-icon {
+  font-size: 0.65rem;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-icon.rotated {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu-dark {
+  background: #1a1a2e !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  padding: 0.5rem;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-menu-dark .dropdown-item {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu-dark .dropdown-item:hover {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+  padding-left: 1.25rem;
+}
+
+/* Search */
+.search-form {
+  max-width: 280px;
+  width: 100%;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  padding-right: 45px !important;
+  border-radius: 50px !important;
+  border: 2px solid transparent !important;
+  background: #1a1a2e !important;
+  color: #fff !important;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.1) !important;
+  background: #1a1a2e !important;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.search-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  border: none;
+  color: #1a1a2e;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+/* Icon Buttons */
+.icon-btn {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 1.15rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+
+.user-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Badge */
+.badge {
+  font-size: 0.6rem !important;
+  padding: 0.25rem 0.5rem !important;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0) rotate(-45deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Buttons Dark */
+.btn-outline-warning {
+  color: #ffc107 !important;
+  border-color: #ffc107 !important;
+}
+
+.btn-outline-warning:hover {
+  background: #ffc107 !important;
+  color: #1a1a2e !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #ffc107, #ff9800) !important;
+  border: none !important;
+  color: #1a1a2e !important;
+}
+
+.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+  color: #1a1a2e !important;
+}
+
+.btn-outline-danger {
+  border-color: #dc3545 !important;
+  color: #dc3545 !important;
+}
+
+.btn-outline-danger:hover {
+  background: #dc3545 !important;
+  color: #fff !important;
+}
+
+/* ============================================
+   FOOTER STYLES DARK
+   ============================================ */
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-title {
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2.5px;
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  border-radius: 2px;
+}
+
+.footer-links li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-links li a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-links li a:hover {
+  color: #ffc107;
+  padding-left: 5px;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-link:hover {
+  background: #ffc107;
+  transform: translateY(-3px);
+  color: #1a1a2e;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.newsletter-form .input-group {
+  background: #1a1a2e;
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.newsletter-form .input-group:focus-within {
+  border-color: #ffc107;
+  box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.1);
+}
+
+.newsletter-form .form-control {
+  background: transparent !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.75rem 1.25rem;
+}
+
+.newsletter-form .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.newsletter-form .form-control:focus {
+  box-shadow: none !important;
+}
+
+.newsletter-form .btn-warning {
+  border-radius: 0 50px 50px 0 !important;
+  padding: 0 1.5rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+  color: #ffc107;
+}
+
+/* ============================================
+   PROTECTED ROUTE LOADING
+   ============================================ */
+
+.loading-spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.spinner-ring {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 193, 7, 0.1);
+  border-top-color: #ffc107;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 992px) {
+  .navbar-collapse {
+    padding: 1rem 0;
+    background: #1a1a2e;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+  }
+  
+  .search-form {
+    max-width: 100%;
+    margin: 0.5rem 0;
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .navbar-nav .nav-link {
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .dropdown-menu-dark {
+    border: none;
+    box-shadow: none;
+    padding-left: 1rem;
+    background: transparent !important;
+  }
+  
+  .dropdown-item {
+    padding-left: 2rem;
+  }
+  
+  .icon-btn {
+    font-size: 1rem;
+    padding: 0.4rem;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-bottom-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+  
+  .btn-sm {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+  }
+  
+  .search-input {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+  }
+}
+/* Add to your components.css or bootstrap-overrides.css */
+
+/* Custom Cyan Button */
+.btn-cyan {
+  background: #67E6FF;
+  color: #0b1120;
+  border: 2px solid #67E6FF;
+  font-weight: 600;
+  padding: 10px 24px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-cyan:hover {
+  background: transparent;
+  color: #67E6FF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(103, 230, 255, 0.2);
+}
+
+.btn-outline-cyan {
+  background: transparent;
+  color: #67E6FF;
+  border: 2px solid #67E6FF;
+  font-weight: 600;
+  padding: 10px 24px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-outline-cyan:hover {
+  background: #67E6FF;
+  color: #0b1120;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(103, 230, 255, 0.2);
+}
+
+.text-cyan {
+  color: #67E6FF !important;
+}
+
+.bg-cyan {
+  background-color: #67E6FF !important;
+}
+/* Add to your bootstrap-overrides.css or components.css */
+
+/* Outline Cyan Button */
+.btn-outline-cyan {
+  background: transparent;
+  color: #67E6FF;
+  border: 2px solid #67E6FF;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-outline-cyan:hover {
+  background: rgba(103, 230, 255, 0.1);
+  color: #67E6FF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(103, 230, 255, 0.15);
+}
+
+/* Solid Cyan Button */
+.btn-cyan {
+  background: #67E6FF;
+  color: #0b1120;
+  border: 2px solid #67E6FF;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-cyan:hover {
+  background: #4a8f9e;
+  color: #fff;
+  border-color: #4a8f9e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(103, 230, 255, 0.3);
+}

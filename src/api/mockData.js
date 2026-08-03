@@ -273,6 +273,25 @@ export const products = [
       memory: '64GB',
       storage: '1TB SSD'
     }
+  },
+       {
+    id: '17',
+    name: ' ROG Strix G18  "',
+    price: 1749.99,
+    originalPrice: 2499.99,
+    description: 'ROG Strix G18 (G815) G815 | ROG Strix | Gaming Portáteis｜ROG - Republic of Gamers ROG Portugal',
+    category: 'Computers',
+    image: 'https://dlcdnwebimgs.asus.com/files/media/d5444a20-d912-40e3-9a48-bbacc1e3a4e6/v1/images/Strix_G18_KV_16x9.webp',
+    rating: 3.9,
+    reviews: 420,
+    stock: 25,
+    colors: ['Silver', 'Space Gray'],
+    specifications: {
+      display: '14.2-inch Liquid Retina XDR',
+      processor: 'G18',
+      memory: '64GB',
+      storage: '1TB SSD'
+    }
   }
 ];
 

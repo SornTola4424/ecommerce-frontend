@@ -1,57 +1,131 @@
-﻿import { useSelector, useDispatch } from 'react-redux'
-import { Link } from 'react-router-dom'
-import { addToCart } from '../store/cartSlice'
-import { removeFromWishlist } from '../store/wishlistSlice'
+﻿// src/pages/Wishlist.jsx
+import { useSelector, useDispatch } from 'react-redux';
+import { Link } from 'react-router-dom';
+import { addToCart } from '../store/cartSlice';
+import { removeFromWishlist } from '../store/wishlistSlice';
+import { 
+  FaHeart, 
+  FaShoppingCart, 
+  FaTrash, 
+  FaArrowRight,
+  FaRegHeart,
+  FaStar 
+} from 'react-icons/fa';
+import toast from 'react-hot-toast';
+import '../style/wishlist.css';
 
 const Wishlist = () => {
-  const dispatch = useDispatch()
-  const wishlistItems = useSelector((state) => state.wishlist.items)
+  const dispatch = useDispatch();
+  const wishlistItems = useSelector((state) => state.wishlist.items);
+
+  const handleAddToCart = (item) => {
+    dispatch(addToCart(item));
+    toast.success(`${item.name} added to cart! 🛒`);
+  };
+
+  const handleRemoveFromWishlist = (id, name) => {
+    dispatch(removeFromWishlist(id));
+    toast.success(`${name} removed from wishlist`);
+  };
 
   if (wishlistItems.length === 0) {
     return (
-      <div className="text-center py-5">
-        <div className="card rounded-card shadow-soft p-5 mx-auto" style={{ maxWidth: '520px' }}>
-          <h2 className="h4 mb-3">Your wishlist is empty</h2>
-          <p className="text-muted-custom mb-4">Save products to revisit them later and make smarter purchase decisions.</p>
-          <Link to="/products" className="btn btn-primary">
-            Start browsing
-          </Link>
+      <div className="wishlist-empty-page">
+        <div className="container">
+          <div className="wishlist-empty-container">
+            <div className="empty-wishlist-icon">
+              <FaRegHeart />
+            </div>
+            <h2 className="empty-wishlist-title">Your Wishlist is Empty</h2>
+            <p className="empty-wishlist-text">
+              Save your favorite products to revisit them later.
+              <br />
+              Start exploring and discover items you'll love!
+            </p>
+            <Link to="/products" className="btn btn-cyan btn-empty-wishlist">
+              Browse Products
+              <FaArrowRight className="ms-2" />
+            </Link>
+          </div>
         </div>
       </div>
-    )
+    );
   }
 
   return (
-    <div>
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <h1 className="h3 mb-1">Wishlist</h1>
-          <p className="text-muted-custom mb-0">Saved products you want to revisit later.</p>
+    <div className="wishlist-page">
+      <div className="container">
+        {/* Page Header */}
+        <div className="wishlist-header">
+          <div className="wishlist-header-content">
+            <h1 className="wishlist-title">
+              <FaHeart className="wishlist-title-icon" />
+              My Wishlist
+            </h1>
+            <p className="wishlist-subtitle">
+              You have <strong>{wishlistItems.length}</strong> item{wishlistItems.length > 1 ? 's' : ''} saved
+            </p>
+          </div>
+          <Link to="/products" className="continue-shopping-btn">
+            <FaArrowRight className="me-2" />
+            Continue Shopping
+          </Link>
         </div>
-      </div>
-      <div className="row g-4">
-        {wishlistItems.map((item) => (
-          <div key={item.id} className="col-12 col-md-6 col-xl-4">
-            <div className="card rounded-card shadow-sm h-100">
-              <img src={item.image} className="product-image" alt={item.name} />
-              <div className="card-body d-flex flex-column">
-                <h5>{item.name}</h5>
-                <p className="text-muted-custom flex-grow-1">${item.price.toFixed(2)}</p>
-                <div className="d-flex gap-2">
-                  <button className="btn btn-primary btn-sm flex-grow-1" onClick={() => dispatch(addToCart(item))}>
+
+        {/* Wishlist Grid */}
+        <div className="wishlist-grid">
+          {wishlistItems.map((item) => (
+            <div key={item.id} className="wishlist-item">
+              <div className="wishlist-item-image-wrapper">
+                <img 
+                  src={item.image} 
+                  className="wishlist-item-image" 
+                  alt={item.name} 
+                />
+                <span className="wishlist-item-category">{item.category}</span>
+                <button 
+                  className="wishlist-remove-btn"
+                  onClick={() => handleRemoveFromWishlist(item.id, item.name)}
+                  aria-label="Remove from wishlist"
+                >
+                  <FaTrash />
+                </button>
+              </div>
+              
+              <div className="wishlist-item-body">
+                <Link to={`/products/${item.id}`} className="wishlist-item-name">
+                  {item.name}
+                </Link>
+                <p className="wishlist-item-description">{item.description}</p>
+                
+                <div className="wishlist-item-rating">
+                  <FaStar className="star filled" />
+                  <FaStar className="star filled" />
+                  <FaStar className="star filled" />
+                  <FaStar className="star filled" />
+                  <FaStar className="star half" />
+                  <span className="rating-count">(4.5)</span>
+                </div>
+
+                <div className="wishlist-item-footer">
+                  <span className="wishlist-item-price">
+                    ${item.price?.toFixed(2) || '0.00'}
+                  </span>
+                  <button 
+                    className="btn-add-to-cart"
+                    onClick={() => handleAddToCart(item)}
+                  >
+                    <FaShoppingCart className="me-2" />
                     Add to Cart
-                  </button>
-                  <button className="btn btn-outline-danger btn-sm" onClick={() => dispatch(removeFromWishlist(item.id))}>
-                    Remove
                   </button>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Wishlist
+export default Wishlist;
